@@ -5,13 +5,36 @@ models:
     description: "One row per customer, cleaned from raw.customers."
     columns:
       - name: customer_id
+        description: "Unique identifier of the customer."
         data_tests:
           - unique
           - not_null
+      - name: first_name
+        description: "Customer's first name."
+      - name: last_name
+        description: "Customer's last name."
       - name: email
+        description: "Customer's email address."
         data_tests:
           - unique
+      - name: phone
+        description: "Customer's phone number."
+      - name: age
+        description: "Customer's age in years."
+      - name: gender
+        description: "Customer's gender."
+      - name: country
+        description: "Country the customer lives in."
+      - name: state
+        description: "State or region, where it applies."
+      - name: city
+        description: "City the customer lives in."
       - name: customer_segment
+        description: "Loyalty tier: Bronze, Silver, Gold or Platinum."
         data_tests:
           - accepted_values:
               values: ['Bronze', 'Silver', 'Gold', 'Platinum']
+      - name: is_active
+        description: "Whether the customer account is active."
+      - name: registered_on
+        description: "Date the customer registered (registration_date cast to date)."

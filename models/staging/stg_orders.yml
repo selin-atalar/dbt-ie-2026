@@ -5,15 +5,40 @@ models:
     description: "One row per order, cleaned from raw.orders."
     columns:
       - name: order_id
+        description: "Unique identifier of the order."
         data_tests:
           - unique
           - not_null
       - name: customer_id
+        description: "The customer who placed the order."
         data_tests:
           - relationships:
               to: ref('stg_customers')
               field: customer_id
       - name: order_status
+        description: "Status of the order (renamed from status)."
         data_tests:
           - accepted_values:
               values: ['completed', 'shipped', 'pending', 'cancelled', 'refunded']
+      - name: payment_method
+        description: "How the order was paid, e.g. paypal or bank_transfer."
+      - name: total_amount
+        description: "Final amount charged: subtotal plus tax and shipping, minus discount."
+      - name: ordered_at
+        description: "When the order was placed (order_date cast to timestamp)."
+      - name: subtotal
+        description: "Value of the items before tax, shipping and discount."
+      - name: tax_amount
+        description: "Tax charged on the order."
+      - name: shipping_cost
+        description: "Shipping charged on the order."
+      - name: discount_amount
+        description: "Discount applied to the order."
+      - name: currency
+        description: "Currency of the amounts, e.g. USD."
+      - name: shipping_address_id
+        description: "Address the order was shipped to."
+      - name: billing_address_id
+        description: "Address the order was billed to."
+      - name: coupon_code
+        description: "Coupon used on the order, if any."

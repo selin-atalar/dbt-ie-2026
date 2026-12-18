@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: "One row per item in an order, cleaned from raw.order_items."
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: product_id
+        data_tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
